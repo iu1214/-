@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">节点分享</string>
+    <string name="nav_core">核心控制</string>
+    <string name="nav_engines">业务引擎</string>
+    <string name="nav_assets">节点资产</string>
+    <string name="nav_observability">可观测性</string>
+</resources>
