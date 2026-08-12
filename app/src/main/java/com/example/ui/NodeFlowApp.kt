@@ -213,9 +213,7 @@ fun NodeFlowApp(viewModel: NodeFlowViewModel) {
 
         if (showExportModal) {
             SubscriptionExportModal(
-                subscriptionContent = generatedSub,
-                format = exportFormat,
-                honeypotCount = honeypotCount,
+                viewModel = viewModel,
                 onDismiss = { viewModel.showExportModal.value = false }
             )
         }

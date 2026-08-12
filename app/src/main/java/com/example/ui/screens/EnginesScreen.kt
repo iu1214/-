@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -292,15 +294,21 @@ fun EnginesScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text("订阅格式设置:", fontSize = 12.sp, color = Color(0xFF94A3B8))
-                Row(
+                LazyRow(
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("BASE64", "CLASH_YAML", "V2RAY_JSON").forEach { fmt ->
+                    items(listOf(
+                        "BASE64" to "Base64",
+                        "RAW_URI" to "明文",
+                        "CLASH_YAML" to "Clash Meta",
+                        "SING_BOX" to "Sing-Box",
+                        "V2RAY_JSON" to "V2Ray"
+                    )) { (fmtKey, label) ->
                         FilterChip(
-                            selected = exportFormat == fmt,
-                            onClick = { viewModel.exportFormat.value = fmt },
-                            label = { Text(fmt, fontSize = 10.sp) },
+                            selected = exportFormat == fmtKey,
+                            onClick = { viewModel.exportFormat.value = fmtKey },
+                            label = { Text(label, fontSize = 10.sp, fontWeight = if (exportFormat == fmtKey) FontWeight.Bold else FontWeight.Normal) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = NeonCyan,
                                 selectedLabelColor = Color.Black,

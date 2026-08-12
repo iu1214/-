@@ -34,7 +34,8 @@ class NodeFlowViewModel(application: Application) : AndroidViewModel(application
     val w2Bandwidth = MutableStateFlow(0.4)
     val w3Loss = MutableStateFlow(0.2)
     val honeypotCount = MutableStateFlow(3)
-    val exportFormat = MutableStateFlow("BASE64") // BASE64, CLASH_YAML, V2RAY_JSON
+    val exportFormat = MutableStateFlow("BASE64") // BASE64, RAW_URI, CLASH_YAML, SING_BOX, V2RAY_JSON
+    val exportOnlyLowLatency = MutableStateFlow(false)
 
     // Engine busy flags
     val isCrawling = MutableStateFlow(false)
@@ -166,13 +167,17 @@ class NodeFlowViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun generateSubscriptionLink() {
+    fun generateSubscriptionLink(targetFormat: String? = null) {
+        if (targetFormat != null) {
+            exportFormat.value = targetFormat
+        }
         viewModelScope.launch {
             isGeneratingSub.value = true
             try {
                 val sub = repository.generateSubscription(
                     honeypotCount = honeypotCount.value,
-                    format = exportFormat.value
+                    format = exportFormat.value,
+                    onlyLowLatency = exportOnlyLowLatency.value
                 )
                 generatedSubscription.value = sub
                 showExportModal.value = true
